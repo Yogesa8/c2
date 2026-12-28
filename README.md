@@ -75,3 +75,6 @@ address to `index.html`; each page has its own file.
 
 To add a page: create its component in `src/`, add it to both lists in `src/pages.js`, and add an
 entry to `PAGES` in `src/data/seo.js`. Update that entry's `updated` date when its content changes.
+
+
+ Kalakaram, ChocoCraft, MomJunction return gifts, Lattooland, Crossword, BigBasket, eHow painting tips, MomJunction plaster crafts
