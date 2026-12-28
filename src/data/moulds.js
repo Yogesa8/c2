@@ -1,0 +1,66 @@
+import sizes from './sizes.json'
+
+export const CATEGORIES = ['Space', 'Vehicles', 'Animals', 'Fantasy', 'Fruits']
+
+const rows = [
+  // id, name, category, accentColor, playful line
+  ['earth', 'Earth', 'Space', '#2E9BE6', 'A whole planet that fits in your palm.'],
+  ['astronaut', 'Astronaut', 'Space', '#5BB8F5', 'Suited up and waiting for your colours.'],
+  ['rocket', 'Rocket', 'Space', '#F7941D', '3, 2, 1... paint-off!'],
+  ['ufo', 'UFO', 'Space', '#7B2CBF', 'Who is driving? You decide.'],
+  ['yellow-bus', 'Yellow Bus', 'Vehicles', '#FFC928', 'Next stop: the paint box.'],
+  ['red-jeep', 'Red Jeep', 'Vehicles', '#E5322D', 'Ready for the bumpiest road you can think of.'],
+  ['teal-car', 'Teal Car', 'Vehicles', '#1FB5AD', 'Room for the whole family and a snack.'],
+  ['steam-engine', 'Steam Engine', 'Vehicles', '#17A34A', 'Chugga chugga, choo choo!'],
+  ['pink-car', 'Pink Car', 'Vehicles', '#F78FB3', 'Small car, very big personality.'],
+  ['blue-train', 'Blue Train', 'Vehicles', '#2E9BE6', 'The happiest face on the tracks.'],
+  ['blue-race-car', 'Blue Race Car', 'Vehicles', '#1E63D0', 'Paint it fast or paint it slow.'],
+  ['orange-racer', 'Orange Racer', 'Vehicles', '#F7941D', 'Give it a stripe. Racers love stripes.'],
+  ['red-racer', 'Red Racer', 'Vehicles', '#E5322D', 'It already has a lightning bolt!'],
+  ['airplane', 'Airplane', 'Vehicles', '#5BB8F5', 'Window seat for everyone.'],
+  ['penguin', 'Penguin', 'Animals', '#F7941D', 'Always dressed for a party.'],
+  ['purple-elephant', 'Purple Elephant', 'Animals', '#A779E0', 'Trunk up, that means hooray!'],
+  ['lion-face', 'Lion Face', 'Animals', '#FFC928', 'Can you roar while you paint?'],
+  ['orange-cat', 'Orange Cat', 'Animals', '#F7941D', 'Purrs louder with every brush stroke.'],
+  ['koala', 'Koala', 'Animals', '#F78FB3', 'Sleepy, cuddly and all ears.'],
+  ['turtle', 'Turtle', 'Animals', '#6CC04A', 'Take your time. Turtles do.'],
+  ['teddy-bear', 'Teddy Bear', 'Animals', '#E5322D', 'Has a cap. Wants a hug.'],
+  ['octopus', 'Octopus', 'Animals', '#FF7A59', 'Imagine painting with that many arms!'],
+  ['elephant-face', 'Elephant Face', 'Animals', '#7F9CC9', 'Big ears, all the better to colour in.'],
+  ['lion', 'Lion', 'Animals', '#FFC928', 'King of the painting table.'],
+  ['hippo', 'Hippo', 'Animals', '#7F9CC9', 'Loves a splash. Even a paint splash.'],
+  ['rabbit', 'Rabbit', 'Animals', '#F78FB3', 'Hop to it and pick a colour!'],
+  ['tiger', 'Tiger', 'Animals', '#F7941D', 'Count the stripes as you go.'],
+  ['elephant', 'Elephant', 'Animals', '#F78FB3', 'Never forgets a favourite colour.'],
+  ['camel', 'Camel', 'Animals', '#E0A458', 'One hump, lots of charm.'],
+  ['puppy', 'Puppy', 'Animals', '#C47A45', 'Sit. Stay. Get painted!'],
+  ['monkey', 'Monkey', 'Animals', '#B8763E', 'A cheeky smile that needs a cheeky colour.'],
+  ['cow', 'Cow', 'Animals', '#F78FB3', 'What if the spots were rainbow?'],
+  ['donkey', 'Donkey', 'Animals', '#8E9BB3', 'A good listener with great ears.'],
+  ['fox', 'Fox', 'Animals', '#F7941D', 'Clever, quick and very fluffy.'],
+  ['bull', 'Bull', 'Animals', '#B8763E', 'Strong horns, soft heart.'],
+  ['unicorn', 'Unicorn', 'Fantasy', '#EC1C74', 'Dreaming up a brand new rainbow.'],
+  ['dinosaur', 'Dinosaur', 'Fantasy', '#17A34A', 'Stomp, stomp, splat!'],
+  ['pineapple', 'Pineapple', 'Fruits', '#FFC928', 'Wears its own crown.'],
+  ['apple', 'Apple', 'Fruits', '#E5322D', 'Red, green or polka dots?'],
+  ['strawberry', 'Strawberry', 'Fruits', '#EC1C74', 'So many tiny seeds to dot.'],
+  ['pear', 'Pear', 'Fruits', '#A5CE3A', 'A perfect pear for you and your brush.'],
+  ['orange', 'Orange', 'Fruits', '#F7941D', 'The easiest colour to remember.'],
+  ['grapes', 'Grapes', 'Fruits', '#7B2CBF', 'Paint every grape a new shade.'],
+  ['watermelon', 'Watermelon', 'Fruits', '#17A34A', 'A slice of summer, seeds and all.'],
+  ['orange-slice', 'Orange Slice', 'Fruits', '#FFC928', 'Round, juicy and full of sunshine.'],
+]
+
+export const MOULDS = rows.map(([id, name, category, accentColor, line]) => ({
+  id,
+  name,
+  category,
+  accentColor,
+  line,
+  image: `/moulds/${id}.webp`,
+  cast: `/casts/${id}.webp`,
+  width: sizes[id][0],
+  height: sizes[id][1],
+}))
+
+export const MOULD_BY_ID = Object.fromEntries(MOULDS.map((m) => [m.id, m]))

@@ -1,0 +1,58 @@
+import Lenis from 'lenis'
+import { gsap, prefersReduced, ScrollTrigger } from './gsap'
+
+let lenis = null
+
+export function startSmoothScroll() {
+  if (prefersReduced()) return () => {}
+  lenis = new Lenis({ lerp: 0.12 })
+  const tick = (time) => lenis.raf(time * 1000)
+  lenis.on('scroll', ScrollTrigger.update)
+  gsap.ticker.add(tick)
+  gsap.ticker.lagSmoothing(0)
+  return () => {
+    gsap.ticker.remove(tick)
+    lenis.destroy()
+    lenis = null
+  }
+}
+
+export function scrollToY(y, immediate = false) {
+  if (lenis) lenis.scrollTo(y, { immediate, duration: 1.2, force: true })
+  else window.scrollTo(0, y)
+}
+
+let locks = 0
+let pending = null
+
+/** Jump to a section. If a dialog is still open, wait until it has closed. */
+export function scrollToId(id) {
+  if (locks > 0) {
+    pending = id
+    return
+  }
+  const el = document.getElementById(id)
+  if (!el) return
+  const nav = 76
+  scrollToY(id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY - nav)
+  // keyboard and screen reader users continue from the section they jumped to
+  el.setAttribute('tabindex', '-1')
+  el.focus({ preventScroll: true })
+}
+
+export function lockScroll() {
+  locks += 1
+  lenis?.stop()
+  const bar = window.innerWidth - document.documentElement.clientWidth
+  document.body.style.overflow = 'hidden'
+  if (bar > 0) document.body.style.paddingRight = `${bar}px`
+  return () => {
+    locks -= 1
+    if (locks > 0) return
+    document.body.style.overflow = ''
+    document.body.style.paddingRight = ''
+    lenis?.start()
+    if (pending) scrollToId(pending)
+    pending = null
+  }
+}
