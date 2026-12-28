@@ -5,6 +5,7 @@ import KitDrawer from './components/KitDrawer'
 import KitProvider from './components/KitProvider'
 import Navbar from './components/Navbar'
 import Preloader from './components/Preloader'
+import { MOULD_BY_ID } from './data/moulds'
 import { prefersReduced, ScrollTrigger } from './lib/gsap'
 import { scrollToId, startSmoothScroll } from './lib/scroll'
 import Adventure from './sections/Adventure'
@@ -19,7 +20,7 @@ import WhyKids from './sections/WhyKids'
 
 const SEEN = 'c2-intro-seen'
 function introNeeded() {
-  if (prefersReduced()) return false
+  if (typeof window === 'undefined' || prefersReduced()) return false
   try {
     return !sessionStorage.getItem(SEEN)
   } catch {
@@ -27,17 +28,27 @@ function introNeeded() {
   }
 }
 
+/** Other pages open the Paint Studio with a chosen mould, for example /?mould=lion#paint */
+function mouldFromLink() {
+  const id = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('mould')
+  return MOULD_BY_ID[id] ? id : 'rocket'
+}
+
 export default function App() {
   const [intro, setIntro] = useState(introNeeded)
   const [filter, setFilter] = useState('All')
-  const [canvasMould, setCanvasMould] = useState('rocket')
+  const [canvasMould, setCanvasMould] = useState(mouldFromLink)
 
   useEffect(() => startSmoothScroll(), [])
 
   useEffect(() => {
     // measure again once late images and fonts have settled
     const refresh = () => ScrollTrigger.refresh()
-    document.fonts?.ready.then(refresh)
+    document.fonts?.ready.then(() => {
+      refresh()
+      // arriving from another page, for example /#moulds
+      if (window.location.hash) scrollToId(window.location.hash.slice(1))
+    })
     if (document.readyState === 'complete') refresh()
     else window.addEventListener('load', refresh, { once: true })
     return () => window.removeEventListener('load', refresh)

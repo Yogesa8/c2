@@ -4,6 +4,7 @@ import { InstagramIcon, WhatsAppIcon } from '../components/BrandIcons'
 import ClayButton from '../components/ClayButton'
 import PaintReveal from '../components/PaintReveal'
 import { BRAND } from '../data/brand'
+import { SITE_LINKS } from '../data/content'
 import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
 import { paintTween } from '../lib/paint'
 import { HELLO } from '../lib/whatsapp'
@@ -67,6 +68,11 @@ export default function Contact() {
       <div className="relative -mt-3 bg-[#5CC97C] px-5 pb-8 pt-7 text-center text-navy">
         <p className="font-display text-3xl font-extrabold md:text-4xl">Crafting Little Smiles</p>
         <p className="mt-1 font-bold">{BRAND.name}. {BRAND.tagline}.</p>
+        <nav aria-label="More pages" className="mx-auto mt-1 flex max-w-4xl flex-wrap justify-center gap-x-4">
+          {SITE_LINKS.map((l) => (
+            <a key={l.path} href={l.path} className="inline-flex min-h-12 items-center px-1 font-bold underline underline-offset-4">{l.label}</a>
+          ))}
+        </nav>
       </div>
     </footer>
   )

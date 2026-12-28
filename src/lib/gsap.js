@@ -11,6 +11,6 @@ export const PINNED = '(min-width: 900px) and (min-height: 560px) and (prefers-r
 export const UNPINNED =
   '(max-width: 899.98px) and (prefers-reduced-motion: no-preference), (max-height: 559.98px) and (prefers-reduced-motion: no-preference)'
 
-export const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+export const prefersReduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export { gsap, ScrollTrigger, useGSAP }

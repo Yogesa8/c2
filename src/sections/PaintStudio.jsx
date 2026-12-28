@@ -147,7 +147,7 @@ export default function PaintStudio({ mouldId, setMouldId }) {
                 onClick={() => setMouldId(m.id)}
                 className={`size-16 shrink-0 rounded-2xl border-[3px] p-1 -outline-offset-4 ${m.id === mouldId ? 'border-navy bg-yellow' : 'border-transparent hover:bg-white/70'}`}
               >
-                <img src={STUDIO[m.id].src} width={STUDIO[m.id].width} height={STUDIO[m.id].height} loading="lazy" decoding="async" alt="" className="size-full object-contain" />
+                <img src={STUDIO[m.id].src} width={STUDIO[m.id].width} height={STUDIO[m.id].height} loading="lazy" decoding="async" alt={`Unpainted ${m.name} mould`} className="size-full object-contain" />
               </button>
             ))}
           </div>

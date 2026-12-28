@@ -32,7 +32,11 @@ export function scrollToId(id) {
     return
   }
   const el = document.getElementById(id)
-  if (!el) return
+  if (!el) {
+    // the section lives on the home page
+    window.location.href = id === 'top' ? '/' : `/#${id}`
+    return
+  }
   const nav = 76
   scrollToY(id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY - nav)
   // keyboard and screen reader users continue from the section they jumped to

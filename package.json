@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.js --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "assets": "python scripts/extract_assets.py",
-    "check": "node scripts/e2e.mjs"
+    "check": "node scripts/e2e.mjs",
+    "check:seo": "node scripts/seo-check.mjs"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^6.0.1",

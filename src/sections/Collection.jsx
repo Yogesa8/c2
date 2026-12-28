@@ -43,7 +43,7 @@ function Tile({ mould, onOpen, painted }) {
           <Splat seed={mould.id} color={mould.accentColor} className="h-full w-full max-w-72 opacity-70" />
         </motion.span>
         <motion.span variants={wiggle} className="relative flex min-h-0 w-full flex-1 items-center justify-center">
-          <PaintReveal id={mould.id} progress={painted ? 1 : 0} decorative className="h-full w-full max-w-64" />
+          <PaintReveal id={mould.id} progress={painted ? 1 : 0} className="h-full w-full max-w-64" />
         </motion.span>
         <span className="relative font-display text-lg font-bold leading-tight">{mould.name}</span>
       </motion.button>

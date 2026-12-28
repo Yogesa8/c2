@@ -1,6 +1,6 @@
 """Cut every mould, the logo, the QR code and the children out of the two source images.
 
-Usage:  python scripts/extract_assets.py [slug ... | brand | casts | studio [slug ...]]   (nothing = everything)
+Usage:  python scripts/extract_assets.py [slug ... | brand | casts | og | studio [slug ...]]   (nothing = everything)
 Needs:  pip install pillow numpy scipy "rembg[cpu]"
 
 Crop boxes are written in 1536x1024 coordinates and scaled to the real image size.
@@ -269,6 +269,28 @@ def studio(slugs):
                   "contact-sheet-white.png")
 
 
+OG = {
+    "animals": ("lion", "penguin", "tiger", "octopus"), "vehicles": ("yellow-bus", "red-jeep", "steam-engine", "airplane"),
+    "space": ("rocket", "earth", "astronaut", "ufo"), "fruits": ("pineapple", "strawberry", "watermelon", "grapes"),
+    "fantasy": ("unicorn", "dinosaur", "unicorn", "dinosaur"), "gifts": ("teddy-bear", "rocket", "lion-face", "strawberry"),
+    "guide": ("turtle", "elephant", "puppy", "fox"),
+}
+
+
+def og_pages():
+    folder = ROOT / "public" / "og"
+    folder.mkdir(exist_ok=True)
+    logo = Image.open(BRAND / "logo.webp").resize((400, 400), Image.LANCZOS)
+    for key, slugs in OG.items():
+        card = Image.new("RGB", (1200, 630), "#FFFBF0")
+        card.paste(logo, (400, 115), logo)
+        for slug, (cx, cy) in zip(slugs, ((205, 170), (995, 170), (205, 465), (995, 465))):
+            m = Image.open(OUT / f"{slug}.webp")
+            m.thumbnail((290, 270))
+            card.paste(m, (cx - m.width // 2, cy - m.height // 2), m)
+        card.save(folder / f"{key}.jpg", quality=86)
+
+
 def og_image():
     card = Image.new("RGB", (1200, 630), "#FFFBF0")
     logo = Image.open(BRAND / "logo.webp")
@@ -298,6 +320,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     BRAND.mkdir(parents=True, exist_ok=True)
     CASTS.mkdir(parents=True, exist_ok=True)
+    if sys.argv[1:] == ["og"]:
+        return og_pages()
     if sys.argv[1:2] == ["studio"]:
         return studio(sys.argv[2:] or list(BOXES))
     src = Image.open(ROOT / "mould.png").convert("RGB")
@@ -313,6 +337,7 @@ def main():
     if not sys.argv[1:] or "brand" in todo:
         brand()
         og_image()
+        og_pages()
     with ThreadPoolExecutor(4) as pool:
         sizes = dict(pool.map(make_cast, BOXES))
     (ROOT / "src" / "data").mkdir(exist_ok=True)

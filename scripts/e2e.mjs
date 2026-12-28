@@ -1,5 +1,5 @@
-// Interaction checks: node scripts/e2e.mjs   (needs `npm run preview` running)
-// Every group gets its own browser and they all run at once.
+// Interaction checks: node scripts/e2e.mjs [group,group]   (needs `npm run preview` running)
+// Every group gets its own browser.
 import puppeteer from 'puppeteer-core'
 import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -441,6 +441,62 @@ const groups = {
     return page
   },
 
+  async faq(g) {
+    const page = await open(360, 740)
+    await page.jump('#contact')
+    await page.evaluate(() => window.scrollTo(0, 1e7))
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.press('footer a', 'Questions and answers')])
+    await wait(900)
+    check(g, 'footer link opens the FAQ page', new URL(page.url()).pathname === '/faq/' && (await page.$$eval('main h2', (h) => h.length)) === 8)
+    check(g, 'fits a phone', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    const small = await page.evaluate(() => [...document.querySelectorAll('a[href], button')].filter((e) => e.offsetParent && !e.className.includes?.('sr-only') && (e.offsetWidth < 48 || e.offsetHeight < 48)).map((e) => e.textContent))
+    check(g, 'touch targets are at least 48px', !small.length, small)
+    await page.press('header button', 'Open menu')
+    await wait(600)
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.press('#mobile-menu a', 'Moulds')])
+    await wait(3500)
+    const top = await page.evaluate(() => document.querySelector('#moulds').getBoundingClientRect().top)
+    check(g, 'menu returns to the mould collection on the home page', new URL(page.url()).pathname === '/' && Math.abs(top - 76) < 90, top)
+    check(g, 'no console problems', !page.problems.length, page.problems)
+    return page
+  },
+
+  async pages(g) {
+    const page = await open(360, 740)
+    const paths = await page.$$eval('footer nav a', (a) => a.map((e) => e.getAttribute('href')))
+    check(g, 'footer lists every page', paths.length === 9, paths)
+    for (const path of [...paths, '/no-such-page']) {
+      for (const width of [360, 1440]) {
+        await page.setViewport({ width, height: 800, isMobile: width < 900, hasTouch: width < 900 })
+        await page.goto(SITE + path, { waitUntil: 'load' })
+        await wait(400)
+        const r = await page.evaluate(() => ({
+          wide: document.documentElement.scrollWidth - innerWidth,
+          h1: document.querySelector('h1')?.textContent,
+          h1Right: Math.round(document.querySelector('h1 span').getBoundingClientRect().right),
+          small: [...document.querySelectorAll('a[href], button')].filter((e) => e.offsetParent && !e.className.includes?.('sr-only') && (e.offsetWidth < 48 || e.offsetHeight < 48)).map((e) => e.textContent),
+          tiny: [...document.querySelectorAll('main p, main li, main a')].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).length,
+        }))
+        const ok = r.wide <= 0 && r.h1 && r.h1Right <= width && !r.small.length && !r.tiny
+        if (!ok || width === 1440) check(g, `${path} fits and is easy to tap`, ok, r)
+      }
+    }
+    check(g, 'unknown address shows the not-found page', (await page.$eval('h1', (e) => e.textContent)).includes('wandered off'))
+    await page.goto(`${SITE}/animal-painting-moulds/`, { waitUntil: 'load' })
+    await wait(500)
+    await page.press('main button', 'Choose Tiger')
+    await wait(500)
+    await page.press('[role=dialog] button', 'Add to Kit')
+    await wait(200)
+    check(g, 'group page adds to My Kit', (await page.evaluate(() => localStorage.getItem('c2-my-kit'))) === '{"tiger":1}')
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.press('[role=dialog] button', 'Try painting')])
+    await wait(3000)
+    const at = await page.evaluate(() => [document.querySelector('#paint [data-id][aria-pressed=true]').dataset.id, Math.round(document.querySelector('#paint').getBoundingClientRect().top)])
+    check(g, 'try painting opens that mould in the Paint Studio', at[0] === 'tiger' && Math.abs(at[1] - 76) < 60, at)
+    check(g, 'no console problems', !page.problems.length, page.problems)
+    return page
+  },
+
   async journey(g) {
     const page = await open(1440, 900)
     await page.press('.adv-stage button', 'See Fruit moulds')
@@ -458,15 +514,19 @@ const groups = {
   },
 }
 
-await Promise.all(
-  Object.entries(groups).map(async ([name, run]) => {
+// Longest groups first, four browsers at a time: more than that can run a laptop out of memory
+const wanted = process.argv[2]?.split(',')
+const queue = ['slider', 'hero', 'floating', 'pages', 'painting', 'shop', 'faq', 'phone', 'journey', 'calm', 'tablet'].filter((n) => !wanted || wanted.includes(n))
+async function worker() {
+  for (let name = queue.shift(); name; name = queue.shift()) {
     try {
-      const page = await run(name)
+      const page = await groups[name](name)
       await page.browser().close()
     } catch (e) {
       check(name, 'finished', false, e.message)
     }
-  }),
-)
+  }
+}
+await Promise.all([worker(), worker(), worker(), worker()])
 console.log(failed ? `${failed} failed` : 'All checks passed')
 process.exit(failed ? 1 : 0)
