@@ -93,7 +93,7 @@ function road(tl, q, t, phone) {
   const spread = phone ? 2 : 1
   const drive = (id, from, to, at, duration, paintAt = at + duration * 0.25) => {
     tl.fromTo(actor(q, id), { x: toX(from) }, { x: toX(to), duration }, t + at)
-      .fromTo(body(q, id), { y: 0 }, { y: -5, duration: 0.3, yoyo: true, repeat: Math.ceil(duration / 0.3) }, t + at)
+      .fromTo(body(q, id), { y: 0 }, { y: -5, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: Math.ceil(duration / 0.5) }, t + at)
       .add(paintTween(actor(q, id), { duration: duration * 0.28 }), t + paintAt)
   }
   drive('steam-engine', 1.02, phone ? -0.55 : -0.3, -1, 11)
@@ -102,9 +102,9 @@ function road(tl, q, t, phone) {
   drive('red-jeep', 1 + 0.27 * spread, -0.1 * spread, -1.2, 11, 2)
   drive('pink-car', 1 + 0.55 * spread, 0.2, -1.2, 11, 4)
   drive('teal-car', phone ? -0.45 : -0.25, 1.05, -1.2, 5.6)
-  drive('blue-race-car', 1.05, phone ? -0.6 : -0.3, 3.4, 2.6)
-  drive('orange-racer', 1.05, phone ? -0.6 : -0.3, 4.9, 2.4)
-  drive('red-racer', 1.05, phone ? -0.6 : -0.3, 6.4, 2.2)
+  drive('blue-race-car', 1.05, phone ? -0.6 : -0.3, 3.2, 3.8)
+  drive('orange-racer', 1.05, phone ? -0.6 : -0.3, 4.5, 3.8)
+  drive('red-racer', 1.05, phone ? -0.6 : -0.3, 5.8, 3.8)
 }
 
 function jungle(tl, q, t, phone) {

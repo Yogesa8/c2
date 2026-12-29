@@ -25,7 +25,7 @@ export default function PaintReveal({
       if (!scrub) return
       gsap.matchMedia().add(MOTION_OK, () => {
         paintTween(root.current, {
-          scrollTrigger: { trigger: root.current, start: 'top 88%', end: 'top 40%', scrub: 0.4 },
+          scrollTrigger: { trigger: root.current, start: 'top 88%', end: 'top 40%', scrub: 0.8 },
         })
       })
     },

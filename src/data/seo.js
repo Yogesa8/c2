@@ -21,7 +21,7 @@ export const IS_LIVE = site.protocol === 'https:' && !/localhost|^127\.|^\[::1\]
 
 export const absolute = (path) => `${SITE_URL}${path}`
 
-/** Pages with their own share picture in public/og/ (python scripts/extract_assets.py og). */
+/** Pages with their own share picture in public/og/. */
 const OWN_OG = new Set(['animals', 'vehicles', 'space', 'fruits', 'fantasy', 'gifts', 'guide'])
 
 const ORG_ID = absolute('/#organization')

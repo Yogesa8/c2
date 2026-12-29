@@ -16,14 +16,14 @@ export default function Contact() {
   useGSAP(
     () => {
       gsap.matchMedia().add(MOTION_OK, () => {
-        const st = { trigger: root.current, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 }
+        const st = { trigger: root.current, start: 'top bottom', end: 'bottom bottom', scrub: 0.9 }
         const row = root.current.querySelector('.parade')
         gsap.fromTo(
           row,
           { x: () => window.innerWidth * 0.5 },
           { x: () => Math.min(0, window.innerWidth - row.scrollWidth) * 0.6, ease: 'none', scrollTrigger: { ...st, invalidateOnRefresh: true } },
         )
-        gsap.fromTo('.marcher', { rotation: -5 }, { rotation: 5, duration: 0.1, repeat: 11, yoyo: true, ease: 'sine.inOut', stagger: { each: 0.02 }, transformOrigin: '50% 100%', scrollTrigger: st })
+        gsap.fromTo('.marcher', { rotation: -5 }, { rotation: 5, duration: 0.1, repeat: 7, yoyo: true, ease: 'sine.inOut', stagger: { each: 0.02 }, transformOrigin: '50% 100%', scrollTrigger: st })
         paintTween(row, { scrollTrigger: { ...st, end: 'bottom 110%' } })
       })
     },

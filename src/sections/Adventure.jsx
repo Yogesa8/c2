@@ -26,9 +26,9 @@ export default function Adventure({ onPick }) {
           scrollTrigger: {
             trigger: '.adv-stage',
             start: 'top top',
-            end: () => `+=${window.innerHeight * 6.5}`,
+            end: () => `+=${window.innerHeight * 9}`,
             pin: true,
-            scrub: 0.7,
+            scrub: 1,
             anticipatePin: 1,
             refreshPriority: 1,
             invalidateOnRefresh: true,
@@ -51,7 +51,7 @@ export default function Adventure({ onPick }) {
         worlds.forEach((el, i) => {
           const tl = gsap.timeline({
             defaults: { ease: 'none' },
-            scrollTrigger: { trigger: el, start: 'top 75%', end: 'bottom 55%', scrub: 0.5, invalidateOnRefresh: true },
+            scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 45%', scrub: 0.8, invalidateOnRefresh: true },
           })
           scenes[WORLDS[i].id](tl, inWorld(el), i ? LEAD : 0, true)
         })

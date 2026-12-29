@@ -46,6 +46,12 @@ const svgEl = (tag, attrs) => {
   return el
 }
 
+const EYES = [[144, 134], [220, 128]]
+/** Where a pupil sits when nobody is moving the mouse, and how far it can travel inside the eye. */
+const REST = [-5, 5]
+const LOOK_X = 8.5
+const LOOK_Y = 10
+
 let uid = 0
 
 /**
@@ -108,6 +114,41 @@ export default function DinoMascot({ ref, onPart, className = '' }) {
     { scope: svg },
   )
 
+  // The pupils follow the mouse and settle back when it leaves the window
+  useGSAP(
+    () => {
+      if (prefersReduced()) return
+      const pupils = gsap.utils.toArray('.dino-pupil')
+      const moves = pupils.map((el, i) => ({
+        eye: EYES[i],
+        x: gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power2.out' }),
+        y: gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power2.out' }),
+      }))
+      const look = (e) => {
+        if (e.pointerType === 'touch') return
+        const box = svg.current.getBoundingClientRect()
+        if (box.bottom < 0 || !box.width) return
+        const p = toLocal({ x: e.clientX, y: e.clientY })
+        moves.forEach(({ eye, x, y }) => {
+          const dx = p.x - eye[0]
+          const dy = p.y - eye[1]
+          const far = Math.hypot(dx, dy) || 1
+          const pull = Math.min(1, far / 140)
+          x((dx / far) * pull * LOOK_X - REST[0])
+          y((dy / far) * pull * LOOK_Y - REST[1])
+        })
+      }
+      const rest = () => moves.forEach(({ x, y }) => (x(0), y(0)))
+      window.addEventListener('pointermove', look, { passive: true })
+      document.documentElement.addEventListener('pointerleave', rest)
+      return () => {
+        window.removeEventListener('pointermove', look)
+        document.documentElement.removeEventListener('pointerleave', rest)
+      }
+    },
+    { scope: svg },
+  )
+
   const tap = (part) => (e) => onPart(part, { x: e.clientX, y: e.clientY })
   const key = (part) => (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return
@@ -141,11 +182,13 @@ export default function DinoMascot({ ref, onPart, className = '' }) {
         <path d="M186 452V440M204 454V440M288 452V440M306 454V440" />
         <path d="M66 186V192M92 180V186" strokeWidth="9" />
       </g>
-      {[[144, 134], [220, 128]].map(([x, y]) => (
+      {EYES.map(([x, y]) => (
         <g key={x} className="dino-eye" pointerEvents="none">
           <ellipse cx={x} cy={y} rx="29" ry="36" fill="#fff" stroke={NAVY} strokeWidth="5" />
-          <ellipse cx={x - 5} cy={y + 5} rx="17" ry="22" fill={NAVY} />
-          <circle cx={x - 11} cy={y - 5} r="7" fill="#fff" />
+          <g className="dino-pupil">
+            <ellipse cx={x + REST[0]} cy={y + REST[1]} rx="17" ry="22" fill={NAVY} />
+            <circle cx={x - 11} cy={y - 5} r="7" fill="#fff" />
+          </g>
         </g>
       ))}
     </svg>

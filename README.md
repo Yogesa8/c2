@@ -10,8 +10,6 @@ npm install
 npm run dev        # development
 npm run build      # production files in dist/
 npm run preview    # serve the production build
-npm run check:seo  # titles, tags, sitemap and structured data in dist/
-npm run check      # interaction tests (keep `npm run preview` running on port 4173)
 ```
 
 ## Where things are
@@ -23,20 +21,6 @@ npm run check      # interaction tests (keep `npm run preview` running on port 4
 - `src/hooks/usePaintCanvas.js`: the canvas behind the Paint Studio
 - `src/data/looks.js`: hero colour looks and the eight paint jars
 - `src/sections/Showcase.jsx`: the centre-focused slider; edit `PICKS` to change its moulds
-- `scripts/extract_assets.py`: cuts all artwork out of `mould.png`, `mould-white.png` and `card.png`
-
-## Changing the artwork
-
-Replace `mould.png` or `card.png` with a larger export of the same layout, then:
-
-```bash
-pip install pillow numpy scipy "rembg[cpu]"
-npm run assets                                  # everything
-python scripts/extract_assets.py rocket brand   # only some items
-python scripts/extract_assets.py studio rocket  # unpainted Paint Studio casts
-```
-
-Look at `scripts/contact-sheet.png` and `contact-sheet-white.png` afterwards to check every cutout.
 
 ## Setting the domain (one step)
 
@@ -63,9 +47,6 @@ except on pages marked `thin: true`.
 - `src/data/ideas.js`: the painting idea shown for each mould
 - `src/data/faq.js`: the questions on `/faq/`, also used for its structured data
 - `scripts/prerender.mjs`: writes each page as finished HTML, plus the sitemap and robots.txt
-- `npm run check:seo`: checks the built pages in `dist/`
-
-`python scripts/extract_assets.py og` rebuilds the share pictures in `public/og/`.
 
 `/unicorn-dinosaur-moulds/` is kept out of search because it has only two moulds. Remove `thin: true`
 from its group in `content.js` once there are more.

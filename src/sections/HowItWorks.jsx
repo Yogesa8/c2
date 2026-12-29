@@ -51,9 +51,9 @@ export default function HowItWorks() {
           .timeline({
             scrollTrigger: {
               trigger: area,
-              start: kind === 'wide' ? 'top 62%' : 'top 55%',
-              end: kind === 'wide' ? 'bottom 45%' : 'bottom 75%',
-              scrub: 0.6,
+              start: kind === 'wide' ? 'top 85%' : 'top 55%',
+              end: kind === 'wide' ? 'bottom 55%' : 'bottom 75%',
+              scrub: 0.9,
               onRefresh: move,
             },
           })

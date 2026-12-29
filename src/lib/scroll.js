@@ -5,7 +5,7 @@ let lenis = null
 
 export function startSmoothScroll() {
   if (prefersReduced()) return () => {}
-  lenis = new Lenis({ lerp: 0.12 })
+  lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.85 })
   const tick = (time) => lenis.raf(time * 1000)
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add(tick)
@@ -17,8 +17,13 @@ export function startSmoothScroll() {
   }
 }
 
+const glide = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2)
+
 export function scrollToY(y, immediate = false) {
-  if (lenis) lenis.scrollTo(y, { immediate, duration: 1.2, force: true })
+  // long jumps get more time, so the sections in between do not flash past
+  const screens = Math.abs(y - window.scrollY) / window.innerHeight
+  const duration = Math.min(2.2, 1.1 + screens * 0.12)
+  if (lenis) lenis.scrollTo(y, { immediate, duration, easing: glide, force: true })
   else window.scrollTo(0, y)
 }
 

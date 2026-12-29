@@ -38,7 +38,7 @@ export default function WhyKids() {
           yPercent: 75,
           stagger: 0.1,
           ease: 'back.out(1.6)',
-          scrollTrigger: { trigger: '.gift', start: 'top 75%', end: 'top 45%', scrub: 0.5 },
+          scrollTrigger: { trigger: '.gift', start: 'top 75%', end: 'top 35%', scrub: 0.8 },
         })
         gsap.from('.bubble', {
           scale: 0,

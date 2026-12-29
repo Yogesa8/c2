@@ -17,7 +17,7 @@ export default function ThankYou() {
             strokeDashoffset: 0,
             stagger: 0.06,
             ease: 'none',
-            scrollTrigger: { trigger: '.thanks-art', start: 'top 85%', end: 'bottom 85%', scrub: 0.5 },
+            scrollTrigger: { trigger: '.thanks-art', start: 'top 85%', end: 'bottom 85%', scrub: 0.8 },
           },
         )
       })
