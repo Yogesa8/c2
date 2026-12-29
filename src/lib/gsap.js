@@ -13,4 +13,10 @@ export const UNPINNED =
 
 export const prefersReduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/** Phones and tablets: a finger is the main pointer. */
+const TOUCH = typeof window !== 'undefined' && window.matchMedia('(hover: none) and (pointer: coarse)').matches
+export const isTouch = () => TOUCH
+/** Scrub time for scroll scenes. Under a finger a long delay feels like lag, so touch gets less. */
+export const scrubTime = (seconds) => (isTouch() ? Math.min(seconds, 0.35) : seconds)
+
 export { gsap, ScrollTrigger, useGSAP }

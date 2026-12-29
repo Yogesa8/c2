@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { useRef } from 'react'
 import PaintReveal from '../components/PaintReveal'
 import { Brushed, Splat, WaveTop } from '../components/Shapes'
-import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
+import { gsap, MOTION_OK, scrubTime, useGSAP } from '../lib/gsap'
 
 function Tub({ color, label, tilt }) {
   return (
@@ -38,7 +38,7 @@ export default function WhyKids() {
           yPercent: 75,
           stagger: 0.1,
           ease: 'back.out(1.6)',
-          scrollTrigger: { trigger: '.gift', start: 'top 75%', end: 'top 35%', scrub: 0.8 },
+          scrollTrigger: { trigger: '.gift', start: 'top 75%', end: 'top 35%', scrub: scrubTime(0.8) },
         })
         gsap.from('.bubble', {
           scale: 0,

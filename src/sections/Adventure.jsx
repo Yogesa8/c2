@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import Actor from '../components/Actor'
 import ClayButton from '../components/ClayButton'
 import { WaveTop } from '../components/Shapes'
-import { gsap, PINNED, UNPINNED, useGSAP } from '../lib/gsap'
+import { gsap, PINNED, scrubTime, ScrollTrigger, UNPINNED, useGSAP } from '../lib/gsap'
 import { scrollToId, scrollToY } from '../lib/scroll'
 import { ACTORS, LEAD, LENGTH, scenes, WORLDS } from './adventure/scenes'
 import * as Backdrops from './adventure/Backdrops'
@@ -19,6 +19,10 @@ export default function Adventure({ onPick }) {
       const worlds = gsap.utils.toArray('.adv-world')
       const inWorld = (el) => (name) => el.querySelectorAll(name)
 
+      // Moving moulds get their own layer while their scene is near the screen (see index.css)
+      const near = { start: 'top bottom+=300', end: 'bottom top-=300', toggleClass: 'adv-live' }
+      mm.add(UNPINNED, () => worlds.forEach((el) => ScrollTrigger.create({ trigger: el, ...near })))
+
       // Desktop: one pinned, scrubbed journey from space down to the garden
       mm.add(PINNED, () => {
         const tl = gsap.timeline({
@@ -28,9 +32,10 @@ export default function Adventure({ onPick }) {
             start: 'top top',
             end: () => `+=${window.innerHeight * 9}`,
             pin: true,
-            scrub: 1,
+            scrub: scrubTime(1),
             anticipatePin: 1,
             refreshPriority: 1,
+            toggleClass: 'adv-live',
             invalidateOnRefresh: true,
           },
         })
@@ -51,7 +56,7 @@ export default function Adventure({ onPick }) {
         worlds.forEach((el, i) => {
           const tl = gsap.timeline({
             defaults: { ease: 'none' },
-            scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 45%', scrub: 0.8, invalidateOnRefresh: true },
+            scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 45%', scrub: scrubTime(0.8), invalidateOnRefresh: true },
           })
           scenes[WORLDS[i].id](tl, inWorld(el), i ? LEAD : 0, true)
         })
@@ -76,7 +81,7 @@ export default function Adventure({ onPick }) {
           return (
             <div key={w.id} className="adv-world" style={{ background: w.bg, zIndex: i + 1 }}>
               <WaveTop color={w.wave} seed={w.id} />
-              <div className="absolute inset-0 overflow-clip">
+              <div className="adv-scene absolute inset-0 overflow-clip">
                 <Backdrop />
                 {ACTORS[w.id].map((a) => (
                   <Actor key={a.id} {...a} />

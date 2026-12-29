@@ -1,10 +1,12 @@
 import Lenis from 'lenis'
-import { gsap, prefersReduced, ScrollTrigger } from './gsap'
+import { gsap, isTouch, prefersReduced, ScrollTrigger } from './gsap'
 
 let lenis = null
 
 export function startSmoothScroll() {
-  if (prefersReduced()) return () => {}
+  // Phones and tablets already scroll smoothly by themselves. Lenis would hold up every swipe
+  // until the page's scripts have answered, which is what makes a slower phone stutter.
+  if (prefersReduced() || isTouch()) return () => {}
   lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.85 })
   const tick = (time) => lenis.raf(time * 1000)
   lenis.on('scroll', ScrollTrigger.update)
@@ -24,7 +26,21 @@ export function scrollToY(y, immediate = false) {
   const screens = Math.abs(y - window.scrollY) / window.innerHeight
   const duration = Math.min(2.2, 1.1 + screens * 0.12)
   if (lenis) lenis.scrollTo(y, { immediate, duration, easing: glide, force: true })
-  else window.scrollTo(0, y)
+  else if (immediate || prefersReduced()) window.scrollTo(0, y)
+  else glideTo(y, duration)
+}
+
+/** The same glide without Lenis. A touch hands control straight back to the finger. */
+function glideTo(y, duration) {
+  const at = { y: window.scrollY }
+  const stop = () => {
+    tween.kill()
+    window.removeEventListener('touchstart', stop)
+    window.removeEventListener('wheel', stop)
+  }
+  const tween = gsap.to(at, { y, duration, ease: glide, onUpdate: () => window.scrollTo(0, at.y), onComplete: stop })
+  window.addEventListener('touchstart', stop, { passive: true })
+  window.addEventListener('wheel', stop, { passive: true })
 }
 
 let locks = 0

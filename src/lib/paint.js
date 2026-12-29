@@ -1,8 +1,9 @@
-import { gsap } from './gsap'
+import { gsap, isTouch } from './gsap'
 import { seeded } from './random'
 
 const STEPS = 18
 const edges = new Map()
+const drawn = new WeakMap()
 
 function edgeFor(seed) {
   if (!edges.has(seed)) {
@@ -32,7 +33,11 @@ export function brushClip(p, seed) {
 }
 
 export function setPaint(layer, p) {
-  layer.style.clipPath = brushClip(p, layer.dataset.paint)
+  // redrawing a mould is costly on phones, so the brush moves in small steps there
+  const clip = brushClip(isTouch() ? Math.round(p * 40) / 40 : p, layer.dataset.paint)
+  if (drawn.get(layer) === clip && layer.style.clipPath) return
+  drawn.set(layer, clip)
+  layer.style.clipPath = clip
 }
 
 /** Tween that paints every colour layer found in `targets` from white cast to full colour. */

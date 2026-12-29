@@ -1,5 +1,5 @@
 import { useEffect, useImperativeHandle, useRef } from 'react'
-import { gsap, prefersReduced, useGSAP } from '../lib/gsap'
+import { gsap, isTouch, prefersReduced, useGSAP } from '../lib/gsap'
 
 const NS = 'http://www.w3.org/2000/svg'
 const NAVY = '#1B2A6B'
@@ -107,9 +107,13 @@ export default function DinoMascot({ ref, onPart, className = '' }) {
   useGSAP(
     () => {
       if (prefersReduced()) return
-      gsap.timeline({ repeat: -1, repeatDelay: 3.8, delay: 4 }).to('.dino-eye', {
+      const blink = gsap.timeline({ repeat: -1, repeatDelay: 3.8, delay: 4 }).to('.dino-eye', {
         scaleY: 0.08, transformOrigin: '50% 55%', duration: 0.1, yoyo: true, repeat: 1, ease: 'power1.in',
       })
+      // no blinking while the dinosaur is off screen
+      const io = new IntersectionObserver(([e]) => blink.paused(!e.isIntersecting))
+      io.observe(svg.current)
+      return () => io.disconnect()
     },
     { scope: svg },
   )
@@ -117,7 +121,7 @@ export default function DinoMascot({ ref, onPart, className = '' }) {
   // The pupils follow the mouse and settle back when it leaves the window
   useGSAP(
     () => {
-      if (prefersReduced()) return
+      if (prefersReduced() || isTouch()) return
       const pupils = gsap.utils.toArray('.dino-pupil')
       const moves = pupils.map((el, i) => ({
         eye: EYES[i],
@@ -138,7 +142,7 @@ export default function DinoMascot({ ref, onPart, className = '' }) {
           y((dy / far) * pull * LOOK_Y - REST[1])
         })
       }
-      const rest = () => moves.forEach(({ x, y }) => (x(0), y(0)))
+      const rest = (e) => e.pointerType !== 'touch' && moves.forEach(({ x, y }) => (x(0), y(0)))
       window.addEventListener('pointermove', look, { passive: true })
       document.documentElement.addEventListener('pointerleave', rest)
       return () => {

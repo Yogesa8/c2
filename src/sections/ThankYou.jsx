@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { WaveTop } from '../components/Shapes'
-import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
+import { gsap, MOTION_OK, scrubTime, useGSAP } from '../lib/gsap'
 
 const RAINBOW = ['#EC1C74', '#F7941D', '#FFC928', '#17A34A', '#2E9BE6', '#7B2CBF']
 const INKS = ['#D01062', '#C95F00', '#1668B0', '#0E7A38', '#0C7A74', '#7B2CBF']
@@ -17,7 +17,7 @@ export default function ThankYou() {
             strokeDashoffset: 0,
             stagger: 0.06,
             ease: 'none',
-            scrollTrigger: { trigger: '.thanks-art', start: 'top 85%', end: 'bottom 85%', scrub: 0.8 },
+            scrollTrigger: { trigger: '.thanks-art', start: 'top 85%', end: 'bottom 85%', scrub: scrubTime(0.8) },
           },
         )
       })

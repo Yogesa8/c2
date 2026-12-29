@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import { BRAND, NAV } from '../data/brand'
 import { useDialog } from '../hooks/useDialog'
 import { useKit } from '../hooks/useKit'
-import { gsap, useGSAP } from '../lib/gsap'
+import { gsap, scrubTime, useGSAP } from '../lib/gsap'
 import { scrollToId } from '../lib/scroll'
 import { HELLO } from '../lib/whatsapp'
 import { WhatsAppIcon } from './BrandIcons'
@@ -72,7 +72,7 @@ export default function Navbar() {
 
   useGSAP(
     () => {
-      gsap.fromTo('.nav-progress', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.2 } })
+      gsap.fromTo('.nav-progress', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: scrubTime(0.2) } })
     },
     { scope: root },
   )
@@ -136,7 +136,7 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-        <div className="nav-progress h-1.5 origin-left rounded-r-full bg-[linear-gradient(90deg,#EC1C74,#F7941D,#FFC928,#17A34A,#2E9BE6,#7B2CBF)]" aria-hidden="true" />
+        <div className="nav-progress h-1.5 origin-left will-change-transform rounded-r-full bg-[linear-gradient(90deg,#EC1C74,#F7941D,#FFC928,#17A34A,#2E9BE6,#7B2CBF)]" aria-hidden="true" />
       </header>
       <AnimatePresence>{menu && <MobileMenu key="menu" onClose={() => setMenu(false)} />}</AnimatePresence>
     </>

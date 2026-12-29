@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import PaintReveal from '../components/PaintReveal'
 import { Brushed, Splat, WaveTop } from '../components/Shapes'
-import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '../lib/gsap'
+import { gsap, MOTION_OK, ScrollTrigger, scrubTime, useGSAP } from '../lib/gsap'
 import { setPaint } from '../lib/paint'
 
 const HERO_ID = 'turtle'
@@ -53,7 +53,7 @@ export default function HowItWorks() {
               trigger: area,
               start: kind === 'wide' ? 'top 85%' : 'top 55%',
               end: kind === 'wide' ? 'bottom 55%' : 'bottom 75%',
-              scrub: 0.9,
+              scrub: scrubTime(0.9),
               onRefresh: move,
             },
           })
@@ -107,7 +107,7 @@ export default function HowItWorks() {
             ))}
           </ol>
           <div className="how-lane pointer-events-none absolute inset-y-0 left-0 w-[38%] min-[900px]:h-[300px] min-[900px]:w-full">
-            <div className="how-mover absolute left-0 top-0 w-28 motion-reduce:left-[50%] motion-reduce:top-[3%] motion-reduce:-ml-14 min-[900px]:w-44 min-[900px]:motion-reduce:left-[16.5%] min-[900px]:motion-reduce:top-[18%] min-[900px]:motion-reduce:-ml-22">
+            <div className="how-mover will-change-transform absolute left-0 top-0 w-28 motion-reduce:left-[50%] motion-reduce:top-[3%] motion-reduce:-ml-14 min-[900px]:w-44 min-[900px]:motion-reduce:left-[16.5%] min-[900px]:motion-reduce:top-[18%] min-[900px]:motion-reduce:-ml-22">
               <PaintReveal id={HERO_ID} decorative />
             </div>
           </div>

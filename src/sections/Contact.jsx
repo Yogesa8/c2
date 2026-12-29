@@ -5,7 +5,7 @@ import ClayButton from '../components/ClayButton'
 import PaintReveal from '../components/PaintReveal'
 import { BRAND } from '../data/brand'
 import { SITE_LINKS } from '../data/content'
-import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
+import { gsap, MOTION_OK, scrubTime, useGSAP } from '../lib/gsap'
 import { paintTween } from '../lib/paint'
 import { HELLO } from '../lib/whatsapp'
 
@@ -16,7 +16,7 @@ export default function Contact() {
   useGSAP(
     () => {
       gsap.matchMedia().add(MOTION_OK, () => {
-        const st = { trigger: root.current, start: 'top bottom', end: 'bottom bottom', scrub: 0.9 }
+        const st = { trigger: root.current, start: 'top bottom', end: 'bottom bottom', scrub: scrubTime(0.9) }
         const row = root.current.querySelector('.parade')
         gsap.fromTo(
           row,

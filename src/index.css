@@ -131,6 +131,19 @@
     min-height: 34rem;
     max-height: 46rem;
   }
+  @media (hover: none) and (pointer: coarse) {
+    .adv-live .actor,
+    .adv-live .actor > span,
+    .marcher {
+      will-change: transform;
+    }
+    /* Skip drawing these while they are far from the screen. Each has a fixed size, so nothing jumps */
+    .show-stage,
+    .adv-scene,
+    .tile {
+      content-visibility: auto;
+    }
+  }
   .paint-canvas {
     touch-action: none;
     cursor: none;

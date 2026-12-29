@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { MOULD_BY_ID } from '../data/moulds'
-import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
+import { gsap, MOTION_OK, scrubTime, useGSAP } from '../lib/gsap'
 import { brushClip, paintTween } from '../lib/paint'
 
 /**
@@ -25,7 +25,7 @@ export default function PaintReveal({
       if (!scrub) return
       gsap.matchMedia().add(MOTION_OK, () => {
         paintTween(root.current, {
-          scrollTrigger: { trigger: root.current, start: 'top 88%', end: 'top 40%', scrub: 0.8 },
+          scrollTrigger: { trigger: root.current, start: 'top 88%', end: 'top 40%', scrub: scrubTime(0.8) },
         })
       })
     },
